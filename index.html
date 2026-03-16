@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Site completo para web rádio online com player ao vivo, programação, pedidos musicais e contato." />
+  <title>Rádio Vibe FM — Web Rádio Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a href="#home" class="brand">
+        <div class="brand-logo">♫</div>
+        <div>
+          <strong>Rádio Vibe FM</strong>
+          <span>Sua web rádio 24 horas no ar</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+
+      <nav class="nav" id="mainNav">
+        <a href="#home">Início</a>
+        <a href="#player">Ao vivo</a>
+        <a href="#programacao">Programação</a>
+        <a href="#pedidos">Pedidos</a>
+        <a href="#noticias">Notícias</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">NO AR AGORA</span>
+          <h1>Site completo para <span>web rádio online</span> com player funcionando</h1>
+          <p>
+            Divulgue sua programação, receba pedidos musicais, destaque promoções e transmita sua rádio em um site moderno e responsivo.
+          </p>
+          <div class="hero-actions">
+            <a href="#player" class="btn btn-primary">Ouvir agora</a>
+            <a href="#programacao" class="btn btn-secondary">Ver programação</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>24h</strong><span>No ar</span></li>
+            <li><strong>Mobile</strong><span>Responsivo</span></li>
+            <li><strong>Fácil</strong><span>Editar e publicar</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-card" id="player">
+          <div class="live-top">
+            <div>
+              <p class="eyebrow">Tocando agora</p>
+              <h2 id="currentProgram">Programação ao vivo</h2>
+              <p id="currentShowHost" class="muted">Conectando ao player...</p>
+            </div>
+            <div class="live-pill" id="liveStatus">● AO VIVO</div>
+          </div>
+
+          <div class="cover-art">
+            <div class="disc"></div>
+          </div>
+
+          <div class="now-playing">
+            <div>
+              <p class="eyebrow">Faixa / transmissão</p>
+              <h3 id="trackTitle">Pronto para tocar</h3>
+              <p class="muted" id="trackSubtitle">Configure a URL da sua rádio em config.js</p>
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <button class="icon-btn" id="muteBtn" aria-label="Ativar ou desativar som">🔊</button>
+            <button class="play-btn" id="playBtn" aria-label="Tocar rádio">▶</button>
+            <button class="icon-btn" id="stopBtn" aria-label="Parar rádio">■</button>
+          </div>
+
+          <div class="volume-wrap">
+            <label for="volumeRange">Volume</label>
+            <input type="range" id="volumeRange" min="0" max="1" step="0.01" value="0.8" />
+          </div>
+
+          <p class="player-hint" id="playerHint">Clique em “Tocar” para iniciar a rádio.</p>
+          <audio id="radioPlayer" preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container feature-grid">
+        <article class="feature-card">
+          <h3>Transmissão ao vivo</h3>
+          <p>Player pronto para Shoutcast, Icecast, AutoDJ ou link direto MP3/AAC.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Pedidos musicais</h3>
+          <p>Botão direto para WhatsApp com mensagem automática personalizada.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Notícias e promoções</h3>
+          <p>Publique novidades, campanhas e destaques da sua rádio em poucos cliques.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="programacao">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Programação</span>
+            <h2>Grade diária da rádio</h2>
+          </div>
+          <p class="section-copy">Edite os horários no HTML para combinar com sua programação real.</p>
+        </div>
+
+        <div class="schedule-list">
+          <article class="schedule-item active-program">
+            <div class="schedule-time">06:00</div>
+            <div>
+              <h3>Manhã no Ar</h3>
+              <p>Com Ana Lima • Notícias, música e participação dos ouvintes</p>
+            </div>
+            <span class="schedule-badge">AO VIVO</span>
+          </article>
+
+          <article class="schedule-item">
+            <div class="schedule-time">10:00</div>
+            <div>
+              <h3>Top Hits</h3>
+              <p>Com DJ Nova • Os maiores sucessos do dia</p>
+            </div>
+            <span class="schedule-badge alt">Música</span>
+          </article>
+
+          <article class="schedule-item">
+            <div class="schedule-time">14:00</div>
+            <div>
+              <h3>Conexão Ouvinte</h3>
+              <p>Com Rafael Souza • Recados, sorteios e pedidos musicais</p>
+            </div>
+            <span class="schedule-badge alt">Interação</span>
+          </article>
+
+          <article class="schedule-item">
+            <div class="schedule-time">20:00</div>
+            <div>
+              <h3>Noite Flashback</h3>
+              <p>Com Carla Mendes • Clássicos e especiais da madrugada</p>
+            </div>
+            <span class="schedule-badge alt">Especial</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt-bg" id="pedidos">
+      <div class="container cta-panel">
+        <div>
+          <span class="section-tag">Interação</span>
+          <h2>Peça sua música pelo WhatsApp</h2>
+          <p>
+            O botão abaixo já abre o WhatsApp com uma mensagem pronta. Basta editar o número em <code>config.js</code>.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="#" id="whatsappButton" class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">Pedir música no WhatsApp</a>
+          <a href="#contato" class="btn btn-secondary">Enviar mensagem</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="noticias">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">Destaques</span>
+            <h2>Notícias da rádio</h2>
+          </div>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <span class="news-tag">Novidade</span>
+            <h3>Novo programa estreia nesta sexta-feira</h3>
+            <p>Use este espaço para anunciar estreias, novos locutores e mudanças na grade.</p>
+          </article>
+          <article class="news-card">
+            <span class="news-tag">Promoção</span>
+            <h3>Promoção especial para ouvintes da madrugada</h3>
+            <p>Divulgue sorteios, brindes, ações comerciais e campanhas promocionais.</p>
+          </article>
+          <article class="news-card">
+            <span class="news-tag">Entrevista</span>
+            <h3>Artista local participa ao vivo do estúdio</h3>
+            <p>Publique entrevistas, agenda de eventos e participações especiais.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-tag">Contato</span>
+          <h2>Fale com a equipe da rádio</h2>
+          <p class="section-copy">Atualize telefone, e-mail e redes sociais com os dados da sua emissora.</p>
+
+          <div class="contact-list">
+            <a href="tel:+5511999999999">📞 (11) 99999-9999</a>
+            <a href="mailto:contato@radiovibefm.com">✉ contato@radiovibefm.com</a>
+            <a href="#">📍 São Paulo, Brasil</a>
+            <a href="#">📸 @radiovibefm</a>
+          </div>
+        </div>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Formulário de exemplo. Para receber mensagens, conecte com Formspree, Netlify Forms ou outro serviço.');">
+          <input type="text" placeholder="Seu nome" required />
+          <input type="email" placeholder="Seu e-mail" required />
+          <textarea rows="5" placeholder="Sua mensagem" required></textarea>
+          <button type="submit" class="btn btn-primary">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> Rádio Vibe FM. Todos os direitos reservados.</p>
+      <p>Template de web rádio pronto para GitHub e Netlify.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
