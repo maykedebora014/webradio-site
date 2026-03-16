@@ -11,7 +11,7 @@ window.RADIO_CONFIG = {
 
   // Texto inicial do player
   defaultTrackTitle: 'Sua rádio pronta para tocar',
-  defaultTrackSubtitle: 'Adicione a URL do stream para ativar a transmissão ao vivo',
+  defaultTrackSubtitle: 'https://www.radios.com.br/aovivo/radio-fm-o-dia-997-fm/229211',
 
   // Programa em destaque na área do player
   currentProgramTitle: 'Programação ao vivo',
